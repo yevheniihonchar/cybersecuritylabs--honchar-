@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.png binary
+*.eml binary
+*.asc binary
+lab04/plan.txt binary
