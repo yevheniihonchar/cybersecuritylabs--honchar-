@@ -25,5 +25,3 @@ python lab03/main.py --read lab03/local-message.png
 ![Результат запуску ЛР3](result.png)
 
 Для звіту використано Pillow 13.0.0. Інші версії можуть стискати PNG інакше. Програма повторно створює контейнер у тимчасовій папці. Якщо всі значення RGB збігаються, вона зберігає наявний PNG без повторного стиснення.
-
-Посилання на репозиторій: [https://github.com/yevheniihonchar/cybersecuritylabs--honchar-](https://github.com/yevheniihonchar/cybersecuritylabs--honchar-)

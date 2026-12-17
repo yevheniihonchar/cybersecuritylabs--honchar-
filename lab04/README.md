@@ -22,5 +22,3 @@ gpg --homedir lab04/local --verify lab04/plan.asc lab04/plan.txt
 Для запуску без аргументів програма бере повне ім’я і дату з `student.py`. У папці `demo` вона зберігає лише відкритий ключ і підпис.
 
 ![Результат запуску ЛР4](result.png)
-
-Посилання на репозиторій: [https://github.com/yevheniihonchar/cybersecuritylabs--honchar-](https://github.com/yevheniihonchar/cybersecuritylabs--honchar-)

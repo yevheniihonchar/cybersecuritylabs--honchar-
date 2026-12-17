@@ -14,5 +14,3 @@ python run.py 6 --view
 Обидві версії отримують той самий рядок у режимі `--search`. У тимчасовій таблиці зберігаються ім’я, секція, адреса та дата народження. Усі три анкети вигадані. Видачу додаткових даних видно на знімку. Для звичайних програм використовуйте параметризований запит.
 
 ![Результат запуску ЛР6](result.png)
-
-Посилання на репозиторій: [https://github.com/yevheniihonchar/cybersecuritylabs--honchar-](https://github.com/yevheniihonchar/cybersecuritylabs--honchar-)

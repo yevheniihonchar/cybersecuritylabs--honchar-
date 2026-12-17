@@ -31,5 +31,3 @@ Get-FileHash lab04/plan.txt, lab07/local/restored.txt -Algorithm SHA256
 Додаткові перевірки охоплюють чисте фото, іншу адресу, зміну біта контейнера та підміну даних із перерахованою CRC32. `check.py` також відновлює 128 байтів за номером студентського квитка. У режимі `--pack` вибирайте власну секретну фразу.
 
 ![Результат запуску ЛР7](result.png)
-
-Посилання на репозиторій: [https://github.com/yevheniihonchar/cybersecuritylabs--honchar-](https://github.com/yevheniihonchar/cybersecuritylabs--honchar-)

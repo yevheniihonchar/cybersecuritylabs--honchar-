@@ -20,5 +20,3 @@ python run.py 2 --view
 За датою 24.12.2005 зсув Цезаря дорівнює 16. Для афінного шифру a = 15, b = 24. У слові noon після шифрування Віженером дві літери o стали o та f.
 
 ![Результат запуску ЛР2](result.png)
-
-Посилання на репозиторій: [https://github.com/yevheniihonchar/cybersecuritylabs--honchar-](https://github.com/yevheniihonchar/cybersecuritylabs--honchar-)

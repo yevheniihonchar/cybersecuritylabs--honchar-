@@ -14,5 +14,3 @@ python run.py 1 --view
 Ім’я, день, місяць і рік програма бере зі спільного файла `student.py`.
 
 ![Результат запуску ЛР1](result.png)
-
-Посилання на репозиторій: [https://github.com/yevheniihonchar/cybersecuritylabs--honchar-](https://github.com/yevheniihonchar/cybersecuritylabs--honchar-)
