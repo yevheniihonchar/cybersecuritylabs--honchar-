@@ -1,11 +1,15 @@
 """Лише тестові приклади. Введені дані залишаються у пам'яті."""
 import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from student import DATE, FIRST
 from getpass import getpass
 from datetime import datetime
 
 WORDS = ('password', 'qwerty', 'admin', 'welcome', 'пароль', '123456', 'letmein')
-SAMPLES = ['Yevhenii05','Yevhenii2005','Yevhenii!2305',
-           '23Yevhenii_05!2005','Yevhenii#2005password']
+day, month, year = DATE.split('.')
+SAMPLES = [FIRST+month, FIRST+year, FIRST+'!'+day+month,
+           day+FIRST+'_'+month+'!'+year, FIRST+'#'+year+'password']
 
 def assess(password, name, date):
     """Навчальна шкала. Зв'язок з особою знижує оцінку."""
@@ -40,5 +44,5 @@ if __name__ == '__main__':
     else:
         print('Тест     Довжина    Бал     Рекомендації')
         for i, value in enumerate(SAMPLES, 1):
-            score, tips = assess(value, 'Yevhenii', '23.05.2005')
+            score, tips = assess(value, FIRST, DATE)
             print(f'{i:>2}       {len(value):>5}      {score:>2}/10   {", ".join(tips)}')

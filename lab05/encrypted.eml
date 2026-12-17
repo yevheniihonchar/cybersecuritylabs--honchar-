@@ -1,31 +1,31 @@
-From: sender@example.invalid
-To: recipient@example.invalid
+From: yevhenii.honchar@hneu.net
+To: yevhenii.honchar@hneu.net
 Subject: Lab 05
-Date: Wed, 16 Dec 2026 20:00:00 +0200
+Date: Wed, 16 Dec 2026 20:06:48 +0200
 MIME-Version: 1.0
 Content-Type: multipart/encrypted; protocol="application/pgp-encrypted";
- boundary="===============0061134424422065431=="
+ boundary="===============1832135567477263826=="
 
---===============0061134424422065431==
+--===============1832135567477263826==
 MIME-Version: 1.0
 Content-Type: application/pgp-encrypted
 
 Version: 1
 
---===============0061134424422065431==
+--===============1832135567477263826==
 MIME-Version: 1.0
 Content-Type: application/octet-stream
 
 -----BEGIN PGP MESSAGE-----
 
-hF4DIpDNqC66rtwSAQdAgkUWO7fb23nIFvbtGZ2FBjUVWl0y9/ljl1qL79LB6xUw
-OZJA2ltHtZ7eTHXdGyh3ZocufH0bLDyRrtGAe0NXDwUrYfjQv3gD2S9dQt95e+74
-0sARAT6BhNRmH42kkwS0fXnxlywSDmd3/IOCMti+hueo5LPN2k2J3RBHDplP9jPN
-GOo3+lWEDJX/fa2olfcc+WsehFr6glLZa5mK2b1imQia5E5siwJO6v/B/FtRTrZ4
-bGCrI30FZkxysvzDa4EU/Z9i7m1Kf1CMTswSywtLNt8IyJWb0uRGsA7jwLpRdM4i
-046UF1odpmkX5K6KCaOQJsg8wHExFeComVTsmlIcl95Eor+yFFshFQxHTuYST4EU
-pY0P+EO+ZQ/3LlTIaLyRqL7srgc=
-=2XC3
+hF4D7zDwaMcVNzUSAQdAkJ6g06wjXdF+xtQsOVff1/6uMrPfZpzS1F1BDrrvlTIw
+pg/7ChoOr77UlecCTqn8DMGB7fiyZ7Z6SCTRTClfpEP9A4Zk60OQfGx/MxE9F3sG
+1MAaAQkCEOmvFlfhwbVUhvFOwvGZywSfGtrED6ikhrsv5tMcQ0THh3FWGmCuFb7u
+ZaUVVx+Lpk6RKS9HRaMOPsxxPGNm6CkU87Xb2BqO2lWxrCawwaGx/+5z9bignVnh
+UR4TBclqZfmLhz7NUuyr+UaagA3Q9cnZ9+f3CfT1W49PiM+iIovLOxtVDK03HLrJ
+yZUM3Y+B+QRGWF8hIMz3dVltBG9DFW4KpiWqyywxMklH1tK6P2U1YpxBe5Dqnih8
+dzntZzH8gPj26gNTWkWPzjABGwNETBFWjhqLl2g=
+=fowT
 -----END PGP MESSAGE-----
 
---===============0061134424422065431==--
+--===============1832135567477263826==--

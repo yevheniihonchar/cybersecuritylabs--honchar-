@@ -1,8 +1,10 @@
 """Три класичні шифри для латиниці A-Z."""
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from student import DATE, SURNAME
 from datetime import datetime
 from math import gcd
-from pathlib import Path
-import sys
 
 def keys(date, surname):
     d = datetime.strptime(date, '%d.%m.%Y')
@@ -33,7 +35,7 @@ def cipher(text, a, shifts, decrypt=False):
 
 if __name__ == '__main__':
     s = 'Meet me near the blue bridge at noon.'
-    surname, date = 'Honchar', '23.05.2005'
+    surname, date = SURNAME, DATE
     if '--input' in sys.argv:
         s, surname, date = input('Текст A-Z: '), input('Прізвище A-Z: '), input('ДД.ММ.РРРР: ')
     params = keys(date, surname)
@@ -50,4 +52,4 @@ if __name__ == '__main__':
         print(*enumerate(rows, 1), sep='\n')
     else:
         Path(__file__).with_name('shifts.txt').write_text(
-            '\n'.join(f'{k:2}  {line}' for k,line in enumerate(rows,1)), encoding='utf8')
+            '\n'.join(f'{k:2}  {line}' for k,line in enumerate(rows,1)), encoding='utf8', newline='\n')

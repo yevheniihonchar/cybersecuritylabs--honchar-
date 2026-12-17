@@ -1,10 +1,12 @@
 """Навчальний RSA без доповнення. Не застосовувати для реальних підписів."""
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from student import DATE, NAME
 from hashlib import sha256
 from math import gcd
-from pathlib import Path
 from getpass import getpass
 import json
-import sys
 from sympy import nextprime
 
 ROOT = Path(__file__).resolve().parent
@@ -39,7 +41,8 @@ def verify(data, signature, public):
 def run(path, folder, params):
     folder.mkdir(exist_ok=True)
     private, public = generate(*params)
-    (folder/'private.json').write_text(json.dumps(private))
+    if folder.name == 'local':
+        (folder/'private.json').write_text(json.dumps(private))
     (folder/'public.json').write_text(json.dumps(public))
     data = path.read_bytes()
     signature = sign(data, private)
@@ -60,4 +63,4 @@ if __name__ == '__main__':
     if len(sys.argv) > 1:
         run(Path(sys.argv[1]), ROOT/'local', (input("Ім’я: "), input('Дата: '), getpass('Тестове слово: ')))
     else:
-        run(ROOT/'plan.txt', ROOT/'demo', ('Yevhenii', '23.05.2005', 'demo-only'))
+        run(ROOT/'plan.txt', ROOT/'demo', (NAME, DATE, 'demo-only'))

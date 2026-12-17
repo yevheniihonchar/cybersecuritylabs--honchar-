@@ -1,9 +1,12 @@
 """Локальне шифрування повідомлень. Для обох сторін потрібен спільний секрет."""
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from student import EMAIL
 from os import urandom
 from hashlib import pbkdf2_hmac
 from base64 import b64encode, b64decode
 from getpass import getpass
-import sys
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.exceptions import InvalidTag
 
@@ -28,22 +31,28 @@ def decrypt(token, address, secret):
     return cipher.decrypt(raw[16:28], raw[28:], b'lab05-v1')
 
 def demo():
-    user, phrase = 'recipient@example.invalid', 'demo-only'
+    user, phrase = EMAIL, 'demo-only'
     msg = 'Зустрінемось біля бібліотеки о 15:00.'.encode()
     token = encrypt(msg, user, phrase)
     restored = decrypt(token, user, phrase)
     assert restored == msg
-    print('Адресат       ', user)
-    print('Пакет Base64  ', token[:32]+'…', len(token), 'симв.')
+    print('Адресат       ', user[0] + '***@' + user.split('@')[1])
+    print('Пакет Base64  ', len(token), 'символів')
     print('Відновлено    ', restored.decode())
     changed = bytearray(b64decode(token))
     changed[-1] ^= 1
-    for title, test, password in [('Інша фраза', token, 'wrong'),
-                                   ('Зміна пакета', b64encode(changed), phrase)]:
+    second = encrypt(msg, user, phrase)
+    assert second != token and decrypt(second, user, phrase) == msg
+    print('Два пакети різні, обидва тексти збігаються')
+    for title, test, password, address, error in [
+        ('Інша фраза', token, 'wrong', user, InvalidTag),
+        ('Зміна пакета', b64encode(changed), phrase, user, InvalidTag),
+        ('Інша адреса', token, phrase, 'other@'+user.split('@')[1], InvalidTag),
+        ('Обрізаний пакет', b64encode(changed[:20]), phrase, user, ValueError)]:
         try:
-            decrypt(test, user, password)
-        except InvalidTag:
-            print(f'{title:15} відхилено')
+            decrypt(test, address, password)
+        except error:
+            print(f'{title:18} відхилено')
         else:
             raise AssertionError(title)
 

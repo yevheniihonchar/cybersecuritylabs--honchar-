@@ -1,5 +1,8 @@
 """Побітовий запис тексту в RGB. Призначено для навчальних PNG."""
+import sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from student import DATE, NAME
 from zlib import crc32
 import argparse
 from PIL import Image, ImageChops
@@ -48,7 +51,13 @@ def compare(a, b, dest):
     before, after = rgb(a), rgb(b)
     delta = ImageChops.difference(before, after)
     counts = [sum(ch.histogram()[1:]) for ch in delta.split()]
-    changed = sum(bool(r or g or b) for r,g,b in delta.getdata())
+    if hasattr(delta, 'get_flattened_data'):
+        changed = sum(bool(r or g or b) for r,g,b in delta.get_flattened_data())
+    else:
+        # Для Pillow 11 використовуємо максимальну різницю серед каналів.
+        red, green, blue = delta.split()
+        mask = ImageChops.lighter(red, ImageChops.lighter(green, blue))
+        changed = sum(mask.histogram()[1:])
     total = before.width * before.height
     print(f'Пікселі зі змінами    {changed} із {total} ({100*changed/total:.5f} %)')
     print('Канали R, G, B       ', *counts)
@@ -61,10 +70,27 @@ def compare(a, b, dest):
 
 def demo():
     source, dest = ROOT/'source.png', ROOT/'hidden.png'
-    text = 'Захист інформації. ЛР3'
-    hide_message(source, text, dest)
+    text = NAME + ' ' + DATE
+    with Image.open(ROOT/'photo.jpg') as photo:
+        print('EXIF у JPEG / PNG    ', len(photo.getexif()), '/', len(rgb(source).getexif()))
+        assert photo.convert('RGB').tobytes() == rgb(source).tobytes()
+    # Створюємо контейнер заново. Якщо RGB збігається, зберігаємо
+    # попереднє стиснення PNG, яке може залежати від версії Pillow.
+    from tempfile import TemporaryDirectory
+    with TemporaryDirectory() as tmp:
+        fresh = Path(tmp)/'hidden.png'
+        hide_message(source, text, fresh)
+        try:
+            with Image.open(dest) as saved:
+                same = (saved.format == 'PNG' and saved.mode == 'RGB'
+                        and saved.size == rgb(source).size
+                        and saved.tobytes() == rgb(fresh).tobytes())
+        except OSError:
+            same = False
+        if not same:
+            dest.write_bytes(fresh.read_bytes())
     restored = extract_message(dest)
-    print('Витягнутий текст     ', restored)
+    print('Повідомлення         ', restored)
     print('Байтів UTF-8         ', len(text.encode()))
     compare(source, dest, ROOT/'diff.png')
     assert restored == text

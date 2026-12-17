@@ -15,4 +15,8 @@ python run.py 5 --view
 
 Обидві команди працюють локально. Для порівняння структури листів у поштовому клієнті відкрийте [plain.eml](plain.eml) і [encrypted.eml](encrypted.eml). Другий файл містить повідомлення OpenPGP. Команда `read` приймає лише рядок, який створила команда `send`.
 
+Програма маскує адресу в результатах. Під час повторного шифрування одного тексту пакети різні. Перевірки охоплюють зміну фрази, адреси, біта тега та обрізання пакета.
+
 ![Результат запуску ЛР5](result.png)
+
+Посилання на репозиторій: [https://github.com/yevheniihonchar/cybersecuritylabs--honchar-](https://github.com/yevheniihonchar/cybersecuritylabs--honchar-)
